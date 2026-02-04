@@ -1,0 +1,133 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+enum Role {
+  ADMIN
+  USER
+}
+
+enum MovementType {
+  ENTRY
+  EXIT
+  ADJUSTMENT
+  TRANSFER
+}
+
+// Models
+model User {
+  id        Int     @id @default(autoincrement())
+  email     String  @unique
+  password  String
+  name      String
+  role      Role
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  movements Movement[]
+
+  @@index([email])
+}
+
+model Category {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products Product[]
+
+  @@index([name])
+}
+
+model Location {
+  id        Int     @id @default(autoincrement())
+  name      String  @unique
+  address   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  productLocations ProductLocation[]
+
+  @@index([name])
+}
+
+model Supplier {
+  id          Int     @id @default(autoincrement())
+  name        String
+  contactName String?
+  phone       String?
+  email       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products Product[]
+}
+
+model Product {
+  id           Int     @id @default(autoincrement())
+  sku          String  @unique
+  name         String
+  description  String?
+  price        Decimal
+  categoryId   Int
+  supplierId   Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  category         Category           @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  supplier         Supplier?          @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  productLocations ProductLocation[]
+
+  @@index([categoryId])
+  @@index([supplierId])
+}
+
+model ProductLocation {
+  id           Int     @id @default(autoincrement())
+  productId    Int
+  locationId   Int
+  currentStock Int
+  minimumStock Int
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  location Location @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  movements              Movement[] @relation("sourceProductLocation")
+  targetMovements        Movement[] @relation("targetProductLocation")
+
+  @@unique([productId, locationId])
+  @@index([productId])
+  @@index([locationId])
+}
+
+model Movement {
+  id                      Int     @id @default(autoincrement())
+  type                    MovementType
+  quantity                Int
+  productLocationId       Int
+  targetProductLocationId Int?
+  userId                  Int
+  notes                   String?
+  createdAt               DateTime @default(now())
+
+  productLocation       ProductLocation @relation("sourceProductLocation", fields: [productLocationId], references: [id], onDelete: Restrict)
+  targetProductLocation ProductLocation? @relation("targetProductLocation", fields: [targetProductLocationId], references: [id], onDelete: Restrict)
+  user                  User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([productLocationId])
+  @@index([type])
+  @@index([createdAt])
+}
