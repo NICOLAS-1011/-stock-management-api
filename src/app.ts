@@ -6,6 +6,7 @@ import categoryRoutes from './routes/category.routes';
 import locationRoutes from './routes/location.routes';
 import supplierRoutes from './routes/supplier.routes';
 import userRoutes from './routes/user.routes';
+import productRoutes from './routes/product.routes';
 import { authenticate } from './middleware/auth.middleware';
 
 const app: Express = express();
@@ -27,9 +28,9 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/locations', locationRoutes);
 app.use('/api/suppliers', supplierRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/products', productRoutes);
 
 // Placeholder route mounts (to be implemented in future tasks)
-// app.use('/api/products', productRoutes);
 // app.use('/api/product-locations', productLocationRoutes);
 
 // 404 handler for undefined routes
