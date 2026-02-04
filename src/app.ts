@@ -3,6 +3,7 @@ import cors from 'cors';
 import { AppError } from './utils/AppError';
 import authRoutes from './routes/auth.routes';
 import categoryRoutes from './routes/category.routes';
+import locationRoutes from './routes/location.routes';
 import { authenticate } from './middleware/auth.middleware';
 
 const app: Express = express();
@@ -21,10 +22,10 @@ app.get('/api/test-protected', authenticate, (req: Request, res: Response) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
+app.use('/api/locations', locationRoutes);
 
 // Placeholder route mounts (to be implemented in future tasks)
 // app.use('/api/users', userRoutes);
-// app.use('/api/locations', locationRoutes);
 // app.use('/api/suppliers', supplierRoutes);
 // app.use('/api/products', productRoutes);
 // app.use('/api/product-locations', productLocationRoutes);
