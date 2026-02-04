@@ -1,6 +1,8 @@
 import express, { Express, Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import { AppError } from './utils/AppError';
+import authRoutes from './routes/auth.routes';
+import { authenticate } from './middleware/auth.middleware';
 
 const app: Express = express();
 
@@ -8,13 +10,17 @@ const app: Express = express();
 app.use(cors());
 app.use(express.json());
 
-// Health check endpoint
 app.get('/health', (_req: Request, res: Response) => {
   res.json({ status: 'ok' });
 });
 
+app.get('/api/test-protected', authenticate, (req: Request, res: Response) => {
+  res.json({ message: 'Protected route works', user: req.user });
+});
+
+app.use('/api/auth', authRoutes);
+
 // Placeholder route mounts (to be implemented in future tasks)
-// app.use('/api/auth', authRoutes);
 // app.use('/api/users', userRoutes);
 // app.use('/api/categories', categoryRoutes);
 // app.use('/api/locations', locationRoutes);
