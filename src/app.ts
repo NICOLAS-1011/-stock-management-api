@@ -11,6 +11,7 @@ import productLocationRoutes from './routes/productLocation.routes';
 import movementRoutes from './routes/movement.routes';
 import reportRoutes from './routes/report.routes';
 import { authenticate } from './middleware/auth.middleware';
+import { swaggerSpec, swaggerUi } from './swagger';
 
 const app: Express = express();
 
@@ -25,6 +26,13 @@ app.get('/health', (_req: Request, res: Response) => {
 app.get('/api/test-protected', authenticate, (req: Request, res: Response) => {
   res.json({ message: 'Protected route works', user: req.user });
 });
+
+// Swagger documentation - JSON spec endpoint
+app.get('/swagger.json', (_req: Request, res: Response) => {
+  res.json(swaggerSpec);
+});
+// Swagger UI
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
