@@ -47,29 +47,111 @@ app.use('/api/reports', reportRoutes);
 // 404 handler for undefined routes
 app.use((_req: Request, res: Response) => {
   res.status(404).json({
-    error: 'Not Found',
-    message: `Route ${_req.method} ${_req.path} not found`,
+    success: false,
+    error: {
+      message: `Route ${_req.method} ${_req.path} not found`,
+      code: 'NOT_FOUND',
+    },
   });
 });
 
 // Global error handler (must be last middleware)
 app.use(
   (
-    err: Error | AppError,
+    err: any,
     _req: Request,
     res: Response,
     _next: NextFunction
   ) => {
-    const statusCode =
-      err instanceof AppError ? err.statusCode : 500;
-    const message = err.message || 'Internal Server Error';
+    console.error('[Error]', err);
 
-    console.error(`[Error] ${statusCode}: ${message}`);
+    // AppError (custom errors)
+    if (err instanceof AppError || err.statusCode) {
+      return res.status(err.statusCode || 500).json({
+        success: false,
+        error: {
+          message: err.message,
+          code: err.code,
+        },
+      });
+    }
 
-    res.status(statusCode).json({
-      error: statusCode === 500 ? 'Internal Server Error' : message,
-      message,
-      ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+    // Prisma errors
+    if (err.code?.startsWith('P')) {
+      if (err.code === 'P2002') {
+        return res.status(409).json({
+          success: false,
+          error: {
+            message: 'Duplicate entry',
+            code: 'DUPLICATE_ENTRY',
+            details: {
+              field: err.meta?.target?.[0],
+            },
+          },
+        });
+      }
+      if (err.code === 'P2025') {
+        return res.status(404).json({
+          success: false,
+          error: {
+            message: 'Record not found',
+            code: 'NOT_FOUND',
+          },
+        });
+      }
+      // Generic Prisma error
+      return res.status(400).json({
+        success: false,
+        error: {
+          message: 'Database error',
+          code: err.code,
+        },
+      });
+    }
+
+    // Zod validation errors
+    if (err.name === 'ZodError') {
+      return res.status(400).json({
+        success: false,
+        error: {
+          message: 'Validation error',
+          code: 'VALIDATION_ERROR',
+          details: err.errors.map((e: any) => ({
+            path: e.path.join('.'),
+            message: e.message,
+          })),
+        },
+      });
+    }
+
+    // JWT errors
+    if (err.name === 'JsonWebTokenError') {
+      return res.status(401).json({
+        success: false,
+        error: {
+          message: 'Invalid token',
+          code: 'INVALID_TOKEN',
+        },
+      });
+    }
+
+    if (err.name === 'TokenExpiredError') {
+      return res.status(401).json({
+        success: false,
+        error: {
+          message: 'Token expired',
+          code: 'TOKEN_EXPIRED',
+        },
+      });
+    }
+
+    // Generic 500 error
+    return res.status(500).json({
+      success: false,
+      error: {
+        message: 'Internal server error',
+        code: 'INTERNAL_SERVER_ERROR',
+      },
     });
   }
 );

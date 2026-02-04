@@ -9,14 +9,17 @@ export const validate = (schema: ZodSchema) => {
     } catch (error) {
       if (error instanceof ZodError) {
         const formattedErrors = error.errors.map((err) => ({
-          field: err.path.join('.') || 'body',
+          path: err.path.join('.') || 'body',
           message: err.message,
         }));
 
         res.status(400).json({
-          status: 'error',
-          message: 'Validation failed',
-          errors: formattedErrors,
+          success: false,
+          error: {
+            message: 'Validation error',
+            code: 'VALIDATION_ERROR',
+            details: formattedErrors,
+          },
         });
         return;
       }

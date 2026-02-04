@@ -1090,7 +1090,7 @@ Wave 9 (Final):
 
 ### Reports Phase
 
-- [ ] 14. Reporte Stock Bajo - Lista de productos bajo su mínimo
+- [x] 14. Reporte Stock Bajo - Lista de productos bajo su mínimo
 
   **What to do**:
   - Crear `src/services/report.service.ts`:
@@ -1140,7 +1140,7 @@ Wave 9 (Final):
 
 ---
 
-- [ ] 15. Reporte Historial de Movimientos - Lista filtrable
+- [x] 15. Reporte Historial de Movimientos - Lista filtrable
 
   **What to do**:
   - Añadir a report.service.ts:
@@ -1187,7 +1187,7 @@ Wave 9 (Final):
 
 ---
 
-- [ ] 16. Reporte Valor del Inventario - Suma total
+- [x] 16. Reporte Valor del Inventario - Suma total
 
   **What to do**:
   - Añadir a report.service.ts:
@@ -1238,7 +1238,7 @@ Wave 9 (Final):
 
 ### Polish Phase
 
-- [ ] 17. Swagger Documentation - Documentar API
+- [x] 17. Swagger Documentation - Documentar API
 
   **What to do**:
   - Configurar swagger-jsdoc y swagger-ui-express
@@ -1339,7 +1339,7 @@ Wave 9 (Final):
 
 ---
 
-- [ ] 19. Error Handling y Polish - Finalizar y pulir
+- [x] 19. Error Handling y Polish - Finalizar y pulir
 
   **What to do**:
   - Revisar error handling global en app.ts:
