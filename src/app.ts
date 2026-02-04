@@ -9,6 +9,7 @@ import userRoutes from './routes/user.routes';
 import productRoutes from './routes/product.routes';
 import productLocationRoutes from './routes/productLocation.routes';
 import movementRoutes from './routes/movement.routes';
+import reportRoutes from './routes/report.routes';
 import { authenticate } from './middleware/auth.middleware';
 
 const app: Express = express();
@@ -33,6 +34,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/product-locations', productLocationRoutes);
 app.use('/api/movements', movementRoutes);
+app.use('/api/reports', reportRoutes);
 
 // 404 handler for undefined routes
 app.use((_req: Request, res: Response) => {
