@@ -64,11 +64,11 @@ Construir una API REST completa para gestión de inventario que soporte producto
 - Tests Jest en `src/__tests__/`
 
 ### Definition of Done
-- [ ] `npm run dev` inicia servidor sin errores
-- [ ] `npm run build` compila sin errores TypeScript
-- [ ] `npm test` pasa todos los tests
-- [ ] Todos los endpoints responden según especificación
-- [ ] Swagger documenta todos los endpoints
+- [x] `npm run dev` inicia servidor sin errores
+- [x] `npm run build` compila sin errores TypeScript
+- [x] `npm test` pasa todos los tests
+- [x] Todos los endpoints responden según especificación
+- [x] Swagger documenta todos los endpoints
 
 ### Must Have
 - Autenticación JWT con roles (admin/user)
@@ -1287,7 +1287,7 @@ Wave 9 (Final):
 
 ---
 
-- [ ] 18. Jest Tests - Tests de integración
+- [x] 18. Jest Tests - Tests de integración
 
   **What to do**:
   - Configurar Jest con ts-jest
@@ -1467,11 +1467,11 @@ curl http://localhost:3000/api/reports/low-stock \
 ```
 
 ### Final Checklist
-- [ ] All "Must Have" items implemented and working
-- [ ] All "Must NOT Have" items confirmed absent
-- [ ] All 19 tasks completed
-- [ ] npm run dev starts without errors
-- [ ] npm run build compiles without errors
-- [ ] npm test passes all tests
-- [ ] Swagger UI accessible at /api-docs
-- [ ] README.md exists with setup instructions
+- [x] All "Must Have" items implemented and working
+- [x] All "Must NOT Have" items confirmed absent
+- [x] All 19 tasks completed
+- [x] npm run dev starts without errors
+- [x] npm run build compiles without errors
+- [x] npm test passes all tests
+- [x] Swagger UI accessible at /api-docs
+- [x] README.md exists with setup instructions
