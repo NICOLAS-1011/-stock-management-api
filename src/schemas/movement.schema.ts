@@ -1,36 +1,35 @@
 import { z } from 'zod';
 
-// Base schema for common fields
-const baseMovementSchema = z.object({
-  quantity: z.number().int().positive('Quantity must be a positive integer'),
+export const createEntryMovementSchema = z.object({
+  type: z.literal('ENTRY'),
   productLocationId: z.number().int().positive('Product Location ID must be a positive integer'),
-  userId: z.number().int().positive('User ID must be a positive integer'),
+  quantity: z.number().int().positive('Quantity must be a positive integer'),
   notes: z.string().optional(),
 });
 
-// ENTRY movement: only requires source location
-export const createEntryMovementSchema = baseMovementSchema.extend({
-  type: z.literal('ENTRY'),
-});
-
-// EXIT movement: only requires source location
-export const createExitMovementSchema = baseMovementSchema.extend({
+export const createExitMovementSchema = z.object({
   type: z.literal('EXIT'),
+  productLocationId: z.number().int().positive('Product Location ID must be a positive integer'),
+  quantity: z.number().int().positive('Quantity must be a positive integer'),
+  notes: z.string().optional(),
 });
 
-// ADJUSTMENT movement: only requires source location
-export const createAdjustmentMovementSchema = baseMovementSchema.extend({
+export const createAdjustmentMovementSchema = z.object({
   type: z.literal('ADJUSTMENT'),
+  productLocationId: z.number().int().positive('Product Location ID must be a positive integer'),
+  quantity: z.number().int().refine((val) => val !== 0, 'Adjustment quantity cannot be zero'),
+  notes: z.string().optional(),
 });
 
-// TRANSFER movement: requires both source and target locations
-export const createTransferMovementSchema = baseMovementSchema.extend({
+export const createTransferMovementSchema = z.object({
   type: z.literal('TRANSFER'),
+  sourceProductLocationId: z.number().int().positive('Source Product Location ID must be a positive integer'),
   targetProductLocationId: z.number().int().positive('Target Product Location ID must be a positive integer'),
+  quantity: z.number().int().positive('Quantity must be a positive integer'),
+  notes: z.string().optional(),
 });
 
-// Union type for all movement types
-export const createMovementSchema = z.union([
+export const createMovementSchema = z.discriminatedUnion('type', [
   createEntryMovementSchema,
   createExitMovementSchema,
   createAdjustmentMovementSchema,
